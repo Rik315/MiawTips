@@ -101,7 +101,7 @@
     </div>
 
     <!-- Button Miaw Sekarang! -->
-    <a href="Donasi.html" class="btn-miaw">Miaw Sekarang!</a>
+    <a href="Login.html" id="login" class="btn-miaw">Miaw Sekarang!</a>
   </div>
 </div>
 </main>
@@ -200,10 +200,11 @@
   </div>
 </section>
 
-<footer class="site-footer">
+
+  <footer class="site-footer">
   <div class="footer-content">
     <div class="footer-brand">
-      <a href="LandingPage.html" class="footer-logo">MiawTip.co<span>.</span></a>
+      <a href="index.html" class="footer-logo">MiawTip.co<span>.</span></a>
       <p>Tempat sederhana untuk mendukung kreator favoritmu agar terus berkarya.</p>
     </div>
 
@@ -217,7 +218,7 @@
     <div class="footer-cta">
       <h2>Dukung kreator favoritmu</h2>
       <p>Setiap MiawTip berarti banyak untuk mereka.</p>
-      <a href="Donasi.html" class="footer-button">Kirim MiawTip <span aria-hidden="true">→</span></a>
+      <a href="Login.html" id="login" class="footer-button">Kirim MiawTip <span aria-hidden="true">→</span></a>
     </div>
   </div>
 
@@ -227,5 +228,12 @@
   </div>
 </footer>
 
+<script>
+  const redirect = document.getElementById("login");
+  redirect.addEventListener("click", function(event) {
+    event.preventDefault();
+    window.location.href = "Login.html"; 
+  });
+  </script>
 </body>
 </html>
