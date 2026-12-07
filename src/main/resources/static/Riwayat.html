@@ -38,5 +38,45 @@
       </section>
     </section>
   </main>
+
+  <script>
+    fetch("/api/riwayat").then(function (res) {
+      if (res.status === 401) {
+        window.location.href = "/Login.html";
+        return;
+      }
+      return res.json();
+    }).then(function (data) {
+      if (!data) return;
+
+      document.getElementById("history-count").textContent = data.length + " donasi";
+      const tbody = document.getElementById("full-history");
+      if (data.length === 0) return;
+
+      tbody.innerHTML = "";
+      data.forEach(function (item) {
+        const tr = document.createElement("tr");
+
+        const tdSupporter = document.createElement("td");
+        tdSupporter.textContent = item.supporter;
+
+        const tdPesan = document.createElement("td");
+        tdPesan.textContent = item.pesan || "-";
+
+        const tdMetode = document.createElement("td");
+        tdMetode.textContent = item.metode || "-";
+
+        const tdTanggal = document.createElement("td");
+        tdTanggal.textContent = item.tanggal ? item.tanggal.slice(0, 16) : "-";
+
+        const tdNominal = document.createElement("td");
+        tdNominal.textContent = "Rp" + Number(item.nominal).toLocaleString("id-ID");
+
+        tr.append(tdSupporter, tdPesan, tdMetode, tdTanggal, tdNominal);
+        tbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
 </body>
 </html>

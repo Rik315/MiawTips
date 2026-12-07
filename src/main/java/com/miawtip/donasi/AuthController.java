@@ -5,6 +5,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.GetMapping;
 import java.net.URI;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -58,6 +59,8 @@ public class AuthController {
 
                 try (ResultSet rs = ps.executeQuery()) {
                     if (rs.next()) {
+                        session.setAttribute("userLogin", rs.getString("nama"));
+                        session.setAttribute("userId", rs.getInt("id_user"));
                         // Simpan tiket login di session
                         session.setAttribute("userLogin", rs.getString("nama"));
                         return ResponseEntity.status(302)
@@ -70,5 +73,22 @@ public class AuthController {
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Gagal login: " + e.getMessage());
         }
+    }
+
+    @GetMapping("/cek-login")
+    public ResponseEntity<String> cekLogin(HttpSession session) {
+        Object user = session.getAttribute("userLogin");
+        if (user == null) {
+            return ResponseEntity.status(401).body("Belum login");
+        }
+        return ResponseEntity.ok(user.toString());
+    }
+
+    @GetMapping("/logout")
+    public ResponseEntity<String> logout(HttpSession session) {
+        session.invalidate();
+        return ResponseEntity.status(302)
+                .location(URI.create("/Login.html"))
+                .build();
     }
 }

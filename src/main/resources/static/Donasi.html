@@ -14,8 +14,8 @@
     <div class="header-content login-header-content">
       <a href="index.html" class="login-logo">MiawTip.co</a>
       <nav class="login-nav">
-        <a href="Login.html" class="login-nav-link">Login</a>
-        <a href="Register.html" class="login-nav-button">Daftar</a>
+    <a href="Riwayat.html" class="login-nav-link">Riwayat</a>
+    <a href="/logout" class="login-nav-button">Logout</a>       
       </nav>
     </div>
     <hr class="login-header-divider">
@@ -79,8 +79,21 @@
       </form>
     </section>
   </main>
+
+  
   
   <script>
+    // Cek apakah pengguna sudah login
+    fetch("/cek-login").then(function (res) {
+      if (!res.ok) {
+        window.location.href = "/Login.html";
+      } else {
+        res.text().then(function (namaUser) {
+          document.getElementById("supporter").value = namaUser;
+        });
+      }
+    });
+
     const inputNominal = document.getElementById("amount");
     const tombolNominal = document.querySelectorAll(".amount-options button");
 
